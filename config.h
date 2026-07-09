@@ -1,0 +1,20 @@
+#ifndef _CONFIG_H
+#define _CONFIG_H
+
+#include <stdlib.h>
+
+#define die(text) do { \
+        printf(text); \
+        exit(1); \
+    } while (0) \
+
+typedef char* (*block_f)();
+char* time_block();
+
+static block_f blocks[] = {
+   time_block, 
+};
+
+#define BLOCKS_COUNT sizeof(blocks)/sizeof(blocks[0])
+
+#endif
