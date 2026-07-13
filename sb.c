@@ -17,7 +17,7 @@ char* cpu_block() {
     static char buf[6];
     int fd = open("/proc/loadavg", O_RDONLY);
 
-    ssize_t status = read(fd, buf, 5);
+    ssize_t status = read(fd, buf, 4);
     close(fd);
     if (status < 0) {
         perror("ERROR: read from /proc/loadavg");
