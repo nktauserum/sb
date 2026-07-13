@@ -10,9 +10,11 @@
 
 typedef char* (*block_f)();
 char* time_block();
+char* cpu_block();
 
 static block_f blocks[] = {
-   time_block, 
+    cpu_block,
+    time_block, 
 };
 
 #define BLOCKS_COUNT sizeof(blocks)/sizeof(blocks[0])
