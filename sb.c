@@ -7,9 +7,6 @@
 #include "config.h"
 #include "string.h"
 
-#define update(text) system("xsetroot -name \"      "text"\"")
-#define white(text) "^c#D9E0EE^"text"^c#1E1D2D^"
-
 char* time_block() {
     const time_t t = time(NULL);
     return ctime(&t);
