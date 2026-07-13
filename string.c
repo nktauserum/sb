@@ -12,7 +12,7 @@ void append(string_buf* dest, const char* src) {
     if (!(data = malloc(len))) {
         die("append: malloc failed");
     }
-    strncpy(data, src, --len);
+    strncpy(data, src, len);
 
     // append to the next
     dest->data[dest->len++] = data;

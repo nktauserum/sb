@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "config.h"
 #include "string.h"
@@ -26,6 +27,24 @@ char* cpu_block() {
     return &buf[0];
 }
 
+char* mem_block() {
+    static char buf[32];
+
+    const char* cmd = "free -h | awk '/^Mem/ { print $3 }' | sed 's/i//g'";
+    FILE* out = popen(cmd, "r");
+    if (!out) return NULL;
+
+    char* str = fgets(buf, sizeof(buf), out);
+    pclose(out);
+    if (!str) {
+        return NULL;
+    }
+
+    buf[strcspn(buf, "\n")] = '\0';
+
+    return &buf[0];
+}
+
 int main(void) {
     string_buf sb = {0};
 
@@ -35,6 +54,10 @@ int main(void) {
         }
 
         char* str = to_cstring(&sb);
+        if (!str) {
+            printf("to_cstring() failed\n");
+            continue;
+        }
         system(str);
         free(str);
 

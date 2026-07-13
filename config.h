@@ -11,8 +11,10 @@
 typedef char* (*block_f)();
 char* time_block();
 char* cpu_block();
+char* mem_block();
 
 static block_f blocks[] = {
+    mem_block,
     cpu_block,
     time_block, 
 };
