@@ -21,7 +21,7 @@ void append(string_buf* dest, const char* src) {
 
 // Don't forget to free that string!
 char* to_cstring(string_buf* buf) {
-    const char* prefix = "xsetroot -name \"        ";
+    const char* prefix = "xsetroot -name \"        ^c#D9E0EE^";
     size_t prefix_len = strlen(prefix);
 
     size_t spaces = (buf->len > 0) ? (buf->len - 1) : 0;
