@@ -39,7 +39,10 @@ char* to_cstring(string_buf* buf) {
         strncpy(str + off, buf->data[i], --l);
         off += l;
 
+        // add separator
         if (i + 1 < buf->len) {
+            str[off++] = ' ';
+            str[off++] = '|';
             str[off++] = ' ';
         }
     }
