@@ -36,7 +36,7 @@ char* to_cstring(string_buf* buf) {
 
     for (size_t i = 0; i < buf->len; ++i) {
         size_t l = strlen(buf->data[i]);
-        strncpy(str + off, buf->data[i], l);
+        strncpy(str + off, buf->data[i], --l);
         off += l;
 
         if (i + 1 < buf->len) {
