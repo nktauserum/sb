@@ -30,7 +30,7 @@ char* cpu_block() {
 char* mem_block() {
     static char buf[32];
 
-    const char* cmd = "free -h | awk '/^Mem/ { print $3 }' | sed 's/i//g'";
+    const char* cmd = "free -h | awk '/^Mem/ { print $3 }'";
     FILE* out = popen(cmd, "r");
     if (!out) return NULL;
 
