@@ -5,7 +5,9 @@
 #include "string.h"
 
 // Must be guaranteed that the count of appends <= BLOCKS_COUNT
-void append(string_buf* dest, const char* src) { 
+void append(string_buf* dest, const char* src) {
+    if (!src) return;
+
     // create a copy of the string
     size_t len = strlen(src);
     char* data;
@@ -24,7 +26,7 @@ char* to_cstring(string_buf* buf) {
     const char* prefix = "xsetroot -name \"        ^c#D9E0EE^";
     size_t prefix_len = strlen(prefix);
 
-    size_t spaces = (buf->len > 0) ? (buf->len - 1) : 0;
+    size_t spaces = (buf->len > 0) ? (buf->len - 1)*3 : 0;
 
     size_t total = prefix_len + buf->common_len + spaces + 1 /* closing quote */ + 1 /* NUL */;
     char* str = calloc(total, 1);

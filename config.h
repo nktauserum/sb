@@ -12,8 +12,10 @@ typedef char* (*block_f)();
 char* time_block();
 char* cpu_block();
 char* mem_block();
+char* weather_block();
 
 static block_f blocks[] = {
+    weather_block,
     mem_block,
     cpu_block,
     time_block, 
